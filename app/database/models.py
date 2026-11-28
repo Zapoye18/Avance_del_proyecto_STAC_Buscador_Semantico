@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 from uuid import uuid4
+from sqlalchemy import ForeignKeyConstraint
 
 from sqlalchemy import (
     CheckConstraint,
@@ -197,6 +198,13 @@ class Classification(Base):
     """
 
     __tablename__ = "classifications"
+    __table_args__ = (
+    UniqueConstraint(
+        "id",
+        "document_id",
+        name="uq_classifications_id_document",
+    ),
+    )
 
     id: Mapped[str] = mapped_column(
         String(36),
@@ -246,12 +254,21 @@ class Validation(Base):
     __tablename__ = "validations"
 
     __table_args__ = (
-        CheckConstraint(
-            "validation_type IN "
-            "('confirmed', 'corrected', 'initial_label')",
-            name="valid_validation_type",
-        ),
-    )
+    CheckConstraint(
+        "validation_type IN "
+        "('confirmed', 'corrected', 'initial_label')",
+        name="valid_validation_type",
+    ),
+    ForeignKeyConstraint(
+        ["classification_id", "document_id"],
+        [
+            "classifications.id",
+            "classifications.document_id",
+        ],
+        name="fk_validations_classification_document",
+        ondelete="RESTRICT",
+    ),
+)
 
     id: Mapped[str] = mapped_column(
         String(36),
@@ -266,9 +283,9 @@ class Validation(Base):
     )
 
     classification_id: Mapped[str | None] = mapped_column(
-        ForeignKey("classifications.id", ondelete="RESTRICT"),
-        nullable=True,
-    )
+    String(36),
+    nullable=True,
+    )   
 
     validated_department: Mapped[str] = mapped_column(
         ForeignKey("departments.code", ondelete="RESTRICT"),

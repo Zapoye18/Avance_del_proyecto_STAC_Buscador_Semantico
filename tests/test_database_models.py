@@ -1,4 +1,5 @@
 from sqlalchemy import CheckConstraint, UniqueConstraint
+from sqlalchemy import ForeignKeyConstraint
 
 from app.database.base import Base
 from app.database.models import (
@@ -103,6 +104,7 @@ def test_validation_foreign_keys():
     assert references == {
         "documents.id",
         "classifications.id",
+        "classifications.document_id",
         "departments.code",
     }
 
@@ -183,3 +185,25 @@ def test_audit_table_registered():
     """Verifica que exista el modelo de auditoría."""
 
     assert AuditEvent.__tablename__ == "audit_events"
+
+def test_validation_classification_matches_document():
+    constraints = [
+        constraint
+        for constraint in Validation.__table__.constraints
+        if isinstance(constraint, ForeignKeyConstraint)
+    ]
+
+    assert any(
+        {
+            column.name
+            for column in constraint.columns
+        } == {"classification_id", "document_id"}
+        and {
+            element.target_fullname
+            for element in constraint.elements
+        } == {
+            "classifications.id",
+            "classifications.document_id",
+        }
+        for constraint in constraints
+    )

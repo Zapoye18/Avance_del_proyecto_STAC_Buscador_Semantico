@@ -6,6 +6,8 @@ COPY pyproject.toml ./
 COPY app/ ./app/
 COPY scripts/ ./scripts/
 COPY tests/ ./tests/
+COPY alembic.ini ./
+COPY migrations/ ./migrations/
 
 RUN pip install --no-cache-dir ".[dev]"
 
