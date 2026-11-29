@@ -1,5 +1,10 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+from fastapi import Depends
+from sqlalchemy.orm import Session
+
+from app.database.connection import get_db
+from app.repositories.documents import DocumentRepository
 
 from app.storage import list_documents, read_document
 from app.preprocessing import normalize_text
@@ -7,6 +12,10 @@ from app.classification_api import router as classification_router
 
 from app.search_api import (
     router as search_router,
+)
+
+from app.document_registry_api import (
+    router as document_registry_router,
 )
 
 
@@ -25,16 +34,30 @@ class TextRequest(BaseModel):
 app.include_router(classification_router)
 # 3. Registrar el router de búsqueda
 app.include_router(search_router)
-
+# 4. Registrar el router de registro de documentos
+app.include_router(document_registry_router)
 
 @app.get("/health")
 def health():
     return {"status": "ok"}
 
 
-@app.get("/documents")
-def get_documents():
-    return {"documents": list_documents()}
+def get_documents(
+    session: Session = Depends(get_db),
+):
+    repository = DocumentRepository(session)
+
+    documents = repository.list_documents(
+        limit=100,
+        offset=0,
+    )
+
+    return {
+        "documents": [
+            document.original_filename
+            for document in documents
+        ]
+    }
 
 
 @app.get("/documents/{filename}")

@@ -3,6 +3,21 @@ from app.search import (
     SearchDocument,
 )
 
+from pathlib import Path
+from uuid import uuid4
+
+from sqlalchemy.orm import Session
+
+from app.database.base import Base
+from app.database.connection import create_database_engine
+from app.database.models import (
+    Department,
+    Document,
+    ModelVersion,
+    Classification,
+)
+from app.search import load_registered_uploads
+
 
 def create_test_index():
     documents = [
@@ -90,3 +105,117 @@ def test_search_empty_query():
         assert False, "Debió rechazar la consulta"
     except ValueError:
         pass
+
+
+def test_search_loads_classified_upload(
+    tmp_path,
+    monkeypatch,
+):
+    uploads_dir = tmp_path / "uploads"
+    uploads_dir.mkdir()
+
+    monkeypatch.setenv(
+        "DOCUMENTS_DIR",
+        str(uploads_dir),
+    )
+
+    engine = create_database_engine(
+        tmp_path / "search_upload_test.sqlite3"
+    )
+
+    Base.metadata.create_all(engine)
+
+    try:
+        with Session(engine) as session:
+            session.add(
+                Department(
+                    code="ingenieria",
+                    name="Ingeniería",
+                )
+            )
+
+            model = ModelVersion(
+                model_name="svm_test",
+                algorithm="LinearSVC",
+                artifact_path="test.joblib",
+                config_json="{}",
+            )
+
+            session.add(model)
+            session.flush()
+
+            document_id = str(uuid4())
+
+            path = uploads_dir / f"{document_id}.txt"
+
+            content = (
+                "Título: Guía técnica de integración\n"
+                "Documento sobre integración de software "
+                "y control de versiones."
+            )
+
+            path.write_text(content, encoding="utf-8")
+
+            import hashlib
+
+            document = Document(
+                id=document_id,
+                original_filename="integracion.txt",
+                title="Guía técnica de integración",
+                source="user_upload",
+                source_key=document_id,
+                storage_path=f"data/documents/{document_id}.txt",
+                sha256=hashlib.sha256(
+                    path.read_bytes()
+                ).hexdigest(),
+                document_status="pending",
+                is_searchable=1,
+            )
+
+            session.add(document)
+            session.flush()
+
+            session.add(
+                Classification(
+                    document_id=document.id,
+                    model_version_id=model.id,
+                    predicted_department="ingenieria",
+                )
+            )
+
+            session.commit()
+
+            uploaded = load_registered_uploads(session)
+
+            assert len(uploaded) == 1
+            assert uploaded[0].document_id == document_id
+            assert uploaded[0].department == "ingenieria"
+
+    finally:
+        engine.dispose()
+
+
+def test_search_excludes_unclassified_upload(
+    tmp_path,
+    monkeypatch,
+):
+    uploads_dir = tmp_path / "uploads"
+    uploads_dir.mkdir()
+
+    monkeypatch.setenv(
+        "DOCUMENTS_DIR",
+        str(uploads_dir),
+    )
+
+    engine = create_database_engine(
+        tmp_path / "search_pending_test.sqlite3"
+    )
+
+    Base.metadata.create_all(engine)
+
+    try:
+        with Session(engine) as session:
+            assert load_registered_uploads(session) == []
+
+    finally:
+        engine.dispose()

@@ -285,3 +285,110 @@ def test_persistence_after_reconnecting(db):
             )
     finally:
         second_engine.dispose()
+
+# 9. RECHAZAR CLASIFICACION SIN DOCUMENTO
+def test_reject_classification_without_document(db):
+    session, _, _ = db
+
+    department = create_department(session)
+    model = create_model_version(session)
+
+    classification = Classification(
+        document_id=str(uuid4()),
+        model_version_id=model.id,
+        predicted_department=department.code,
+    )
+
+    session.add(classification)
+
+    with pytest.raises(IntegrityError):
+        session.flush()
+
+    session.rollback()
+
+# 10. RECHAZAR TOP_K INVALIDO
+def test_reject_invalid_top_k(db):
+    session, _, _ = db
+
+    query = SearchQuery(
+        query_text="personajes",
+        top_k=0,
+        result_count=0,
+        index_version="test_index_v1",
+    )
+
+    session.add(query)
+
+    with pytest.raises(IntegrityError):
+        session.flush()
+
+    session.rollback()
+
+# 11. RECHAZAR SIMILITUD FUERA DE RANGO
+def test_reject_invalid_similarity(db):
+    session, _, _ = db
+
+    document = create_document(session)
+
+    query = SearchQuery(
+        query_text="animacion",
+        top_k=5,
+        result_count=1,
+        index_version="test_index_v1",
+    )
+
+    session.add(query)
+    session.flush()
+
+    result = SearchResult(
+        search_query_id=query.id,
+        document_id=document.id,
+        rank_position=1,
+        similarity_score=1.5,
+    )
+
+    session.add(result)
+
+    with pytest.raises(IntegrityError):
+        session.flush()
+
+    session.rollback()
+
+# 12. RECHAZAR POSICIONES DUPLICADAS
+def test_reject_duplicate_search_rank(db):
+    session, _, _ = db
+
+    document_a = create_document(session, "a.txt")
+    document_b = create_document(session, "b.txt")
+
+    query = SearchQuery(
+        query_text="diseño de videojuegos",
+        top_k=5,
+        result_count=2,
+        index_version="test_index_v1",
+    )
+
+    session.add(query)
+    session.flush()
+
+    result_a = SearchResult(
+        search_query_id=query.id,
+        document_id=document_a.id,
+        rank_position=1,
+        similarity_score=0.90,
+    )
+
+    result_b = SearchResult(
+        search_query_id=query.id,
+        document_id=document_b.id,
+        rank_position=1,
+        similarity_score=0.80,
+    )
+
+    session.add_all([result_a, result_b])
+
+    with pytest.raises(IntegrityError):
+        session.flush()
+
+    session.rollback()
+

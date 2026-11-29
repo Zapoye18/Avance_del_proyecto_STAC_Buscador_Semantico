@@ -39,12 +39,9 @@ class SearchResponse(BaseModel):
 
 @lru_cache(maxsize=1)
 def get_search_index():
-    """
-    Construye el índice una vez
-    y lo reutiliza entre consultas.
-    """
-
-    return build_search_index()
+    return build_search_index(
+        include_registered=True
+    )
 
 
 @router.post(

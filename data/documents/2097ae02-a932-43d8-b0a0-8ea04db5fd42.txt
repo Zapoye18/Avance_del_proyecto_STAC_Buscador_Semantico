@@ -1,0 +1,12 @@
+Título: Guía de integración con Perforce P4: ramas y commits
+Tipo de documento: Guía de integración
+Autor/Rol: Technical Lead
+Versión: 1.0 | Estado: Vigente | Fecha: 2026-08-12
+Proyecto: Norte Lúdico Studio - videojuego cooperativo de acción y exploración
+------------------------------------------------------------
+Guía de integración con Perforce P4. Convención de ramas: main para versiones estables,
+dev para integración y ramas de funcionalidad por equipo. Cada commit (changelist) debe
+incluir descripción y referencia a la tarea. Los archivos binarios .uasset se bloquean
+(checkout exclusivo) antes de editarlos, porque no pueden fusionarse. Se describe como
+resolver conflictos, integrar cambios entre ramas (branch) y revertir un cambio
+problemático.
