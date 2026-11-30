@@ -1,0 +1,92 @@
+query_id,document_id,document_code,relevance,justification
+Q01,C1_03_tabla_balance_armas,DIS-03,2,Tabla vigente v1.2: martillo 59 de daño (antes 66).
+Q01,C1_01_gdd_combate_cooperativo,DIS-01,1,Fórmula general de daño que usa el daño base del arma.
+Q02,C1_02_especificacion_crafting_armas,DIS-02,2,"Receta: 8 lingotes + 3 esencia de brasa, nivel 22, mundo 3."
+Q03,C4_03_reporte_bug_2087_crash_inventario,QAL-03,2,BUG-2087: crash por desbordamiento de índice con más de 150 objetos.
+Q03,C2_01_adr_014_estructura_inventario,ING-01,1,ADR-014 explica la causa raíz en la lista virtualizada.
+Q03,C4_02_caso_prueba_apertura_inventario,QAL-02,1,Caso TC-0412b creado para verificar la corrección.
+Q04,C4_03_reporte_bug_2087_crash_inventario,QAL-03,2,Describe el cierre inesperado del juego al desplazarse por un inventario grande.
+Q04,C4_02_caso_prueba_apertura_inventario,QAL-02,1,Caso de prueba de apertura y desplazamiento del inventario.
+Q04,C2_01_adr_014_estructura_inventario,ING-01,1,Estructura del inventario y defecto asociado.
+Q05,C5_05_postmortem_partidas_no_cargan_1_3_2,PRO-05,2,Postmortem completo del incidente del 9 de octubre.
+Q05,C6_03_faq_recuperacion_partidas,NEG-03,1,FAQ para jugadores publicada por este incidente.
+Q05,C6_04_ticket_soporte_5531_objeto_desaparecido,NEG-04,1,Ticket de un jugador afectado por el incidente.
+Q05,C2_02_arquitectura_sistema_guardado,ING-02,1,v2.1 corrige la migración que falló en el incidente.
+Q06,C5_04_runbook_reversion_despliegue,PRO-04,2,Runbook de reversión (rollback) de un despliegue.
+Q06,C5_08_procedimiento_despliegue_cicd_monitoreo,PRO-08,1,Indica seguir el runbook de reversión si el despliegue falla.
+Q07,C4_08_criterios_aceptacion_liberacion,QAL-08,2,Seis criterios obligatorios de liberación.
+Q07,C5_03_plan_lanzamiento_actualizacion_1_4,PRO-03,1,Criterio de salida GO/NO-GO que remite a QAL-08.
+Q07,C4_01_plan_de_pruebas_v1_4,QAL-01,1,Criterios de entrada y salida del plan de pruebas 1.4.
+Q08,C6_08_procedimiento_soporte_escalamiento,NEG-08,2,Tabla de tiempos: pérdida de progreso 4 h.
+Q08,C6_03_faq_recuperacion_partidas,NEG-03,2,"FAQ: casos de pérdida de progreso, 4 horas hábiles."
+Q09,C1_06_acta_decision_jefe_inmunidad_fuego,DIS-06,2,Acta con la decisión y sus motivos.
+Q09,C3_04_lista_animaciones_jefe_final,ART-04,1,Animación de coraza de ceniza que representa la inmunidad.
+Q09,C1_01_gdd_combate_cooperativo,DIS-01,1,Menciona la regla de inmunidad al fuego en fase 2.
+Q10,C4_07_informe_caidas_fps_qa,QAL-07,2,Informe de caídas de FPS con más de 30 enemigos.
+Q10,C2_05_informe_rendimiento_profiling_faro,ING-05,2,Profiling que explica la causa del bajo rendimiento.
+Q10,C1_04_diseno_nivel_ruinas_faro,DIS-04,1,Reduce la arena a 32 enemigos por las caídas de FPS.
+Q11,C4_06_reporte_compatibilidad_consolas,QAL-06,2,Consola B: 41 s de carga contra límite de 30 s (BUG-2144).
+Q11,C4_08_criterios_aceptacion_liberacion,QAL-08,1,Criterio de liberación: carga en consola de 30 s o menos.
+Q12,C2_04_api_servicio_matchmaking,ING-04,2,"Timeout de 10 s, error 408 y reintentos con espera exponencial."
+Q12,C2_07_guia_errores_sincronizacion_red,ING-07,1,Diagnóstico del error 408 por saturación del matchmaking.
+Q12,C4_05_matriz_cobertura_pruebas,QAL-05,1,Requisito REQ-MM-01 de timeout de 10 s.
+Q13,C6_03_faq_recuperacion_partidas,NEG-03,2,FAQ para el jugador con los pasos ante SAVE-203.
+Q13,C2_07_guia_errores_sincronizacion_red,ING-07,1,Procedimiento técnico de recuperación y escalamiento.
+Q13,C2_02_arquitectura_sistema_guardado,ING-02,1,Define SAVE-203 cuando falla la migración.
+Q13,C6_08_procedimiento_soporte_escalamiento,NEG-08,1,Indica escalar tickets con SAVE-203.
+Q14,C3_02_guia_estilo_texturas_nombres,ART-02,2,BC7 para consola; personajes 2048 x 2048 px.
+Q14,C3_06_procedimiento_optimizacion_texturas,ART-06,1,Procedimiento de compresión BC7 y metas de memoria.
+Q15,C3_03_ficha_asset_guardiana_faro,ART-03,2,28 000 polígonos contra límite de 20 000.
+Q15,C3_06_procedimiento_optimizacion_texturas,ART-06,1,Procedimiento de retopología y LOD para bajar polígonos.
+Q16,C6_01_analisis_retencion_churn,NEG-01,2,Retención día 30: 24 % en cooperativo contra 9 % en solitario.
+Q16,C6_07_analisis_audiencia_encuesta_jugadores,NEG-07,1,Coincide con la importancia del cooperativo entre jugadores.
+Q17,C6_06_reporte_comercial_mensual,NEG-06,2,Reporte comercial de octubre de 2026 por plataforma.
+Q18,C5_06_acta_retrospectiva_sprint_18,PRO-06,2,Acuerdo: todo cambio de regla se registra el mismo día.
+Q18,C1_06_acta_decision_jefe_inmunidad_fuego,DIS-06,1,Decisión que estuvo 2 días sin reflejarse en el GDD.
+Q19,C6_02_plan_campana_marketing_1_4,NEG-02,2,"85 000 MXN, del 2026-11-17 al 2026-12-10."
+Q20,C6_05_comunicado_mantenimiento_compensacion,NEG-05,2,500 monedas y el cosmético 'Farol de brasa'.
+Q20,C1_08_especificacion_economia_interna,DIS-08,1,Registra la compensación como evento especial de economía.
+Q21,C5_02_registro_de_riesgos,PRO-02,2,Registro de riesgos activos del proyecto.
+Q21,C5_01_cronograma_hitos_trimestre,PRO-01,1,Dependencias y retrasos de hitos que mueven el lanzamiento.
+Q21,C5_03_plan_lanzamiento_actualizacion_1_4,PRO-03,1,Plan de lanzamiento y criterios de salida.
+Q21,C5_07_informe_avance_quincenal,PRO-07,1,Estado en riesgo moderado y bloqueos.
+Q22,C5_03_plan_lanzamiento_actualizacion_1_4,PRO-03,2,"Lanzamiento jueves 2026-12-03, adelantado por la acción A-3."
+Q22,C5_05_postmortem_partidas_no_cargan_1_3_2,PRO-05,1,Origen de la regla: el incidente ocurrió un viernes.
+Q22,C5_08_procedimiento_despliegue_cicd_monitoreo,PRO-08,1,Restricción de no desplegar en viernes.
+Q23,C2_03_procedimiento_compilacion_build,ING-03,2,Procedimiento de compilación vigente (v3.1).
+Q24,C2_06_guia_integracion_perforce,ING-06,2,Guía de ramas y commits en Perforce P4.
+Q24,C2_03_procedimiento_compilacion_build,ING-03,1,Requiere sincronizar con Perforce antes de compilar.
+Q25,C1_05_ficha_mecanica_reanimacion,DIS-05,2,Reanimación de 4 s; derribo de 20 s.
+Q25,C4_05_matriz_cobertura_pruebas,QAL-05,1,Requisito REQ-REA-01 y sus casos de prueba.
+Q26,C1_07_diagrama_progresion_jugador,DIS-07,2,Curva de XP provisional: 22 700 XP acumulada al nivel 30.
+Q27,C1_08_especificacion_economia_interna,DIS-08,2,Fuentes y sumideros de monedas.
+Q27,C1_02_especificacion_crafting_armas,DIS-02,1,Costos en monedas de las recetas de crafting.
+Q28,C3_05_especificacion_audio_wwise_combate,ART-05,2,Eventos Wwise de combate; máximo 48 voces simultáneas.
+Q29,C2_08_arquitectura_backend_autenticacion,ING-08,2,Tokens JWT con expiración de 1 hora.
+Q29,C2_04_api_servicio_matchmaking,ING-04,1,Cada petición del matchmaking lleva token Bearer.
+Q30,C4_05_matriz_cobertura_pruebas,QAL-05,2,REQ-SAV-02 con casos TC-0520 y TC-0521.
+Q30,C4_08_criterios_aceptacion_liberacion,QAL-08,1,Criterio obligatorio de migración con formatos 1.0 y 1.1.
+Q30,C4_04_resultados_regresion_v1_3_2,QAL-04,1,Reconoce la brecha de pruebas de migración.
+Q30,C2_02_arquitectura_sistema_guardado,ING-02,1,Define los formatos y la migración.
+Q31,C3_01_biblia_de_arte,ART-01,2,"Paleta principal de ocres, azules profundos y naranjas."
+Q32,C5_08_procedimiento_despliegue_cicd_monitoreo,PRO-08,2,Etapas 10 % -> 50 % -> 100 % y alertas de Grafana.
+Q32,C5_03_plan_lanzamiento_actualizacion_1_4,PRO-03,1,Despliegue por etapas del lanzamiento 1.4.
+Q32,C5_05_postmortem_partidas_no_cargan_1_3_2,PRO-05,1,Acción A-2: umbral de alerta y despliegue por etapas.
+Q33,C1_01_gdd_combate_cooperativo,DIS-01,2,Combo Quiebre: x1.5 de daño en 3 segundos.
+Q33,C4_05_matriz_cobertura_pruebas,QAL-05,1,REQ-CMB-03 y sus casos de prueba.
+Q33,C3_05_especificacion_audio_wwise_combate,ART-05,1,Evento de sonido SFX_Quiebre del combo.
+Q34,C6_01_analisis_retencion_churn,NEG-01,2,Análisis de retención y churn de la cohorte nueva.
+Q35,C1_04_diseno_nivel_ruinas_faro,DIS-04,2,v1.1: arena reducida de 40 a 32 enemigos.
+Q35,C2_05_informe_rendimiento_profiling_faro,ING-05,1,Confirma el límite de 32 como corrección de rendimiento.
+Q36,C6_04_ticket_soporte_5531_objeto_desaparecido,NEG-04,2,Ticket TKT-5531: objeto desaparecido del inventario.
+Q37,C2_01_adr_014_estructura_inventario,ING-01,2,Documento ADR-014 sobre la estructura del inventario.
+Q37,C4_03_reporte_bug_2087_crash_inventario,QAL-03,1,Cita ADR-014 como origen de la causa raíz de BUG-2087.
+Q38,C1_06_acta_decision_jefe_inmunidad_fuego,DIS-06,2,Acta de decisión sobre el Coloso de Brasas.
+Q38,C3_04_lista_animaciones_jefe_final,ART-04,2,Lista de animaciones del Coloso de Brasas.
+Q38,C6_02_plan_campana_marketing_1_4,NEG-02,1,Campaña de marketing con el jefe como mensaje clave.
+Q38,C3_07_guia_vfx_fuego_shaders,ART-07,1,VFX de fuego del jefe final.
+Q39,C2_04_api_servicio_matchmaking,ING-04,2,Especificación de la API de matchmaking.
+Q39,C2_07_guia_errores_sincronizacion_red,ING-07,1,Errores de red y de emparejamiento.
+Q39,C2_08_arquitectura_backend_autenticacion,ING-08,1,Base de autenticación y sesiones del matchmaking.
+Q40,C4_07_informe_caidas_fps_qa,QAL-07,2,Registra BUG-2152 por caídas de FPS en la arena.
+Q40,C5_07_informe_avance_quincenal,PRO-07,1,Lista BUG-2152 entre los defectos altos abiertos.

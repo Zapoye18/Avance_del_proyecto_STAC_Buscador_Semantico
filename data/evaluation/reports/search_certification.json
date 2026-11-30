@@ -1,0 +1,324 @@
+{
+  "verdict": "NO CERTIFICADO",
+  "config": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "remove_stopwords": true,
+    "stemming": true,
+    "sublinear_tf": false,
+    "title_weight": 2,
+    "max_df": 1.0,
+    "ranking": "tfidf",
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "min_score": 0.0
+  },
+  "criteria": {
+    "min_ndcg5": 0.85,
+    "min_mrr": 0.9,
+    "min_hit5": 0.95,
+    "min_recall5": 0.8,
+    "reproducibility_tolerance": 0.001,
+    "category_regression_tolerance": 0.02,
+    "min_category_ndcg5": 0.75,
+    "max_false_positive_rate": 0.25,
+    "isolation_tolerance": 0.02,
+    "max_p95_ms": 100.0,
+    "max_build_seconds": 5.0,
+    "top_k_max": 50
+  },
+  "checks": [
+    {
+      "check_id": "CAL-01",
+      "area": "Calidad de recuperación",
+      "title": "nDCG@5 global",
+      "criterion": "≥ 0.85",
+      "measured": "0.895 (IC 95 % [0.827, 0.948])",
+      "passed": true,
+      "blocking": true,
+      "note": "El umbral se evalúa sobre el valor puntual; con 40 consultas el intervalo es amplio."
+    },
+    {
+      "check_id": "CAL-02",
+      "area": "Calidad de recuperación",
+      "title": "MRR global",
+      "criterion": "≥ 0.9",
+      "measured": "0.963",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "CAL-03",
+      "area": "Calidad de recuperación",
+      "title": "HitRate@5 global",
+      "criterion": "≥ 0.95",
+      "measured": "0.975",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "CAL-04",
+      "area": "Calidad de recuperación",
+      "title": "Recall@5 global",
+      "criterion": "≥ 0.8",
+      "measured": "0.877",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "CAL-05",
+      "area": "Calidad de recuperación",
+      "title": "Reproduce los resultados de EVA-03",
+      "criterion": "misma configuración y nDCG@5 a ±0.001",
+      "measured": "reporte EVA-03 0.8953, ahora 0.8953 (diferencia 0.0000); configuración igual",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "CAL-06",
+      "area": "Calidad de recuperación",
+      "title": "Sin regresión por categoría frente a la línea base",
+      "criterion": "nDCG@5 no baja más de 0.02",
+      "measured": "ninguna categoría empeora",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "CAL-07",
+      "area": "Calidad de recuperación",
+      "title": "Cobertura del corpus",
+      "criterion": "48 de 48 documentos indexados y recuperables por su título",
+      "measured": "48/48 documentos indexados; 48/48 se recuperan en el top 5 con su propio título",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "CAL-08",
+      "area": "Calidad de recuperación",
+      "title": "Conjunto de evaluación consistente con el corpus",
+      "criterion": "todo juicio apunta a un documento indexado",
+      "measured": "46 consultas; 0 juicios apuntan a documentos inexistentes",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "CAL-09",
+      "area": "Calidad de recuperación",
+      "title": "Falsos positivos en consultas fuera de dominio",
+      "criterion": "≤ 25%",
+      "measured": "100% de 6 consultas fuera de dominio devuelven resultados",
+      "passed": false,
+      "blocking": false,
+      "note": "Limitación conocida de TF-IDF (EVA-03): ningún umbral de score separa consultas fuera de dominio de las legítimas."
+    },
+    {
+      "check_id": "CAL-10",
+      "area": "Calidad de recuperación",
+      "title": "Calidad mínima por categoría",
+      "criterion": "nDCG@5 ≥ 0.75 en cada categoría",
+      "measured": "parafrasis_sinonimo (0.717)",
+      "passed": false,
+      "blocking": false,
+      "note": "La brecha de vocabulario no se resuelve con ajustes léxicos; requiere búsqueda semántica."
+    },
+    {
+      "check_id": "CAL-11",
+      "area": "Calidad de recuperación",
+      "title": "Consultas con números de versión",
+      "criterion": "«1.4» devuelve al menos un resultado",
+      "measured": "la consulta «1.4» devuelve 0 resultados",
+      "passed": false,
+      "blocking": false,
+      "note": "El tokenizador descarta tokens de un carácter, de modo que versiones como «1.4» no se pueden buscar solas."
+    },
+    {
+      "check_id": "API-01",
+      "area": "Contrato de la API",
+      "title": "La API usa la configuración final",
+      "criterion": "el índice de la API usa SELECTED_CONFIG",
+      "measured": "SELECTED_CONFIG",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "API-02",
+      "area": "Contrato de la API",
+      "title": "Estructura y coherencia de la respuesta",
+      "criterion": "campos exactos, scores en (0, 1] y descendentes, sin documentos repetidos, total_results coherente",
+      "measured": "8 consultas correctas",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "API-03",
+      "area": "Contrato de la API",
+      "title": "Validación de top_k y consulta",
+      "criterion": "top_k respetado hasta 50; entradas inválidas devuelven 422",
+      "measured": "correcto",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "API-04",
+      "area": "Contrato de la API",
+      "title": "Determinismo",
+      "criterion": "mismo resultado al repetir y al reconstruir el índice",
+      "measured": "idéntico en 4 ejecuciones",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "API-05",
+      "area": "Contrato de la API",
+      "title": "Invariancia a mayúsculas y acentos",
+      "criterion": "mismos documentos con y sin mayúsculas/acentos",
+      "measured": "3 pares equivalentes",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "API-06",
+      "area": "Contrato de la API",
+      "title": "Robustez ante entradas extrañas",
+      "criterion": "HTTP 200 sin error con texto largo, SQL, HTML, unicode, emoji, byte nulo y números",
+      "measured": "9 entradas sin error",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "API-07",
+      "area": "Contrato de la API",
+      "title": "Consulta en blanco",
+      "criterion": "responde 4xx, nunca 500",
+      "measured": "'   ' → HTTP 500; '\\t\\n' → HTTP 500",
+      "passed": false,
+      "blocking": false,
+      "note": "Una consulta en blanco provoca error 500 en lugar de 422. Se origina en DocumentSearchIndex.search (ValueError) que la API no captura; la interfaz web ya lo evita."
+    },
+    {
+      "check_id": "API-08",
+      "area": "Contrato de la API",
+      "title": "Rendimiento",
+      "criterion": "p95 ≤ 100 ms e índice en ≤ 5 s",
+      "measured": "p95 3.7 ms, mediana 3.3 ms (138 solicitudes); índice en 0.03 s",
+      "passed": true,
+      "blocking": true,
+      "note": "Medido en este entorno; varía entre corridas y equipos."
+    },
+    {
+      "check_id": "IDX-01",
+      "area": "Indexación de documentos registrados (DAT-04)",
+      "title": "Un documento cargado sin clasificar no se busca",
+      "criterion": "no aparece en la búsqueda y queda no buscable",
+      "measured": "estado pending, buscable=0; apariciones antes de clasificar: 0",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "IDX-02",
+      "area": "Indexación de documentos registrados (DAT-04)",
+      "title": "Al guardar la clasificación se indexa de inmediato",
+      "criterion": "aparece una vez, con el departamento predicho por el SVM",
+      "measured": "clasificación HTTP 201 → ingenieria; en búsqueda: ingenieria; BD: pending/buscable=1",
+      "passed": true,
+      "blocking": true,
+      "note": "El índice se actualiza al guardar la clasificación (get_search_index.cache_clear) sin esperar validación humana."
+    },
+    {
+      "check_id": "IDX-03",
+      "area": "Indexación de documentos registrados (DAT-04)",
+      "title": "Persistencia del índice",
+      "criterion": "tras reiniciar la API el documento sigue apareciendo",
+      "measured": "tras vaciar el índice en memoria el documento reaparece",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "IDX-04",
+      "area": "Indexación de documentos registrados (DAT-04)",
+      "title": "Documentos archivados",
+      "criterion": "no aparecen; reaparecen al restaurarlos",
+      "measured": "archivado: 0 apariciones; al restaurar: 1",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "IDX-05",
+      "area": "Indexación de documentos registrados (DAT-04)",
+      "title": "Integridad del archivo físico",
+      "criterion": "un archivo alterado o borrado se excluye sin error",
+      "measured": "archivo alterado → HTTP 200, 0 apariciones; archivo borrado → HTTP 200, 0 apariciones",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "IDX-06",
+      "area": "Indexación de documentos registrados (DAT-04)",
+      "title": "Aislamiento del corpus original",
+      "criterion": "registrar documentos no baja el nDCG@5 más de 0.02",
+      "measured": "con 2 documentos registrados nDCG@5 = 0.895 (solo corpus: 0.895)",
+      "passed": true,
+      "blocking": true,
+      "note": ""
+    },
+    {
+      "check_id": "IDX-07",
+      "area": "Indexación de documentos registrados (DAT-04)",
+      "title": "Documentos rechazados",
+      "criterion": "un documento «rejected» no aparece en la búsqueda",
+      "measured": "documento con estado «rejected»: 1 apariciones en búsqueda",
+      "passed": false,
+      "blocking": false,
+      "note": "load_registered_uploads solo excluye el estado «archived». Hoy ninguna ruta asigna «rejected», pero cuando exista la validación humana estos documentos seguirían apareciendo."
+    },
+    {
+      "check_id": "IDX-08",
+      "area": "Indexación de documentos registrados (DAT-04)",
+      "title": "Existe la validación humana",
+      "criterion": "hay ruta o código que registre validaciones confirmed/corrected",
+      "measured": "rutas de validación: ninguna; código que registra validaciones: ninguno",
+      "passed": false,
+      "blocking": false,
+      "note": "La tabla validations y el estado «validated» existen, pero no hay código que cree validaciones «confirmed»/«corrected» ni cambie el estado del documento."
+    },
+    {
+      "check_id": "OPS-01",
+      "area": "Operación",
+      "title": "Arranque en frío",
+      "criterion": "con la base sin migrar /search responde, o el README documenta cómo migrar",
+      "measured": "base sin migrar: /search responde HTTP 500; README documenta «alembic upgrade»: no",
+      "passed": false,
+      "blocking": true,
+      "note": "Con la base vacía la API consulta la tabla documents y falla para todas las consultas, incluidas las del corpus original. Se resuelve documentando (y ejecutando) «alembic upgrade head» antes de iniciar, o haciendo que la búsqueda ignore la base cuando no está migrada."
+    },
+    {
+      "check_id": "OPS-02",
+      "area": "Operación",
+      "title": "Rutas documentadas en el README",
+      "criterion": "GET /documents existe si el README lo documenta",
+      "measured": "README documenta GET /documents: sí; la ruta no existe (HTTP 404)",
+      "passed": false,
+      "blocking": false,
+      "note": "En app/main.py la función get_documents perdió su decorador @app.get(\"/documents\")."
+    }
+  ]
+}

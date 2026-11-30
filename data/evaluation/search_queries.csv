@@ -1,0 +1,47 @@
+query_id,query,category,expects_results,notes
+Q01,¿Cuánto daño hace el martillo después del último ajuste de balance?,lenguaje_natural,true,Valor numérico dentro de una tabla; el documento dice 'daño base' y 'v1.2'.
+Q02,¿Qué materiales necesito para fabricar el Martillo del faro?,lenguaje_natural,true,Respuesta en una fila de tabla de recetas.
+Q03,¿Por qué se cerraba el juego al abrir el inventario con muchos objetos?,lenguaje_natural,true,Varios documentos del mismo incidente; el reporte del bug es el principal.
+Q04,la aplicación se cuelga al revisar la mochila llena,parafrasis_sinonimo,true,"Brecha de vocabulario: 'mochila' por inventario, 'se cuelga' por crash/se cierra. Casi sin términos en común con los documentos."
+Q05,¿Qué pasó el 9 de octubre con las partidas guardadas?,lenguaje_natural,true,Un documento principal y varios que mencionan el incidente desde otro ángulo.
+Q06,volver a una versión anterior tras un error en producción,parafrasis_sinonimo,true,Sinónimo: 'volver a versión anterior' por reversión/rollback.
+Q07,¿Qué criterios debe cumplir una versión para poder publicarse?,lenguaje_natural,true,Documento de criterios más documentos que los referencian.
+Q08,¿Cuál es el tiempo de respuesta de soporte para un jugador que perdió su progreso?,multi_documento,true,Dos documentos contienen la respuesta directa (4 h / 4 horas hábiles).
+Q09,¿Por qué el jefe final es inmune al fuego en la segunda fase?,lenguaje_natural,true,La justificación está en un acta de decisión; otros documentos la implementan.
+Q10,el juego va lento cuando hay muchos enemigos en pantalla,parafrasis_sinonimo,true,Brecha de vocabulario: 'va lento' por caídas de FPS/rendimiento.
+Q11,¿Cuánto tarda en cargar el juego en la consola anterior?,parafrasis_sinonimo,true,El documento dice 'Consola B (consola anterior)' y 'tiempo de carga'.
+Q12,¿Qué pasa si el emparejamiento tarda más de 10 segundos?,parafrasis_sinonimo,true,'Emparejamiento' y 'matchmaking' son sinónimos declarados en ING-04.
+Q13,¿Cómo recupero mi partida si me aparece el código SAVE-203?,lenguaje_natural,true,Código de error compartido entre soporte e ingeniería; el público objetivo es el jugador.
+Q14,¿En qué formato se exportan las texturas para consola y qué resolución tienen los personajes?,multi_documento,true,Consulta compuesta por dos hechos del mismo documento principal.
+Q15,¿Cuántos polígonos tiene la Guardiana del Faro y cuál es el límite?,lenguaje_natural,true,Dato puntual en una ficha de asset.
+Q16,¿Cuánta retención tienen los jugadores que juegan en cooperativo?,lenguaje_natural,true,Cifra concreta (24 % al día 30) en un análisis de métricas.
+Q17,ventas e ingresos de octubre por plataforma,palabra_clave,true,Consulta corta con términos que aparecen literalmente en el título.
+Q18,¿Qué se acordó en la retrospectiva sobre documentar las decisiones de diseño?,lenguaje_natural,true,Acta con acuerdos; DIS-06 aparece como ejemplo del problema.
+Q19,¿Cuánto cuesta y cuándo es la campaña de marketing de la actualización 1.4?,lenguaje_natural,true,Presupuesto y calendario en el mismo documento.
+Q20,¿Qué compensación recibieron los jugadores por el mantenimiento de noviembre?,lenguaje_natural,true,"Distractor: el incidente de octubre también generó tickets, pero la compensación es del comunicado."
+Q21,¿Qué riesgos pueden retrasar el lanzamiento de la actualización 1.4?,multi_documento,true,Un documento principal y varios que tratan riesgos y dependencias.
+Q22,¿Cuándo es el lanzamiento y por qué no se despliega en viernes?,multi_documento,true,Dos preguntas; la razón está en el postmortem (acción A-3).
+Q23,¿Cómo se compila el proyecto con Unreal Engine 5.4?,lenguaje_natural,true,Distractor: se menciona una guía obsoleta de UE 4.27 solo como reemplazada.
+Q24,¿Cómo trabajar con ramas y changelists en Perforce?,lenguaje_natural,true,Término técnico poco frecuente en el corpus.
+Q25,¿Cuánto dura la reanimación de un compañero?,lenguaje_natural,true,"Hecho puntual (4 s de interacción, 20 s de derribo) en una ficha."
+Q26,¿Cuánta experiencia se necesita para llegar al nivel 30?,lenguaje_natural,true,Trampa léxica: 'nivel' también aparece en diseño de niveles; el documento correcto es un borrador.
+Q27,de dónde sale el dinero del juego y en qué se gasta,parafrasis_sinonimo,true,'Dinero' por monedas; fuentes y sumideros en la especificación de economía.
+Q28,¿Qué eventos de sonido tiene el combate y cuántas voces simultáneas permite?,lenguaje_natural,true,Trampa léxica: 'voces' aparece también en grabación de voces (ART-08).
+Q29,¿Cómo se autentican los jugadores y cuánto dura el token?,lenguaje_natural,true,Dato (1 hora) en la arquitectura de autenticación.
+Q30,¿Qué pruebas cubren la migración de formatos de guardado?,multi_documento,true,Información distribuida en varios documentos de QA e ingeniería.
+Q31,¿Qué colores y paleta se usan en el juego?,lenguaje_natural,true,Respuesta en un único documento de arte.
+Q32,¿Cómo se despliega por etapas y con qué alertas se monitorea?,multi_documento,true,Procedimiento principal más documentos que describen el mismo esquema.
+Q33,multiplicador de daño cuando dos jugadores atacan juntos,parafrasis_sinonimo,true,Describe el combo 'Quiebre' sin nombrarlo.
+Q34,jugadores que abandonan el juego en las primeras semanas,parafrasis_sinonimo,true,'Abandonan' y 'primeras semanas' por churn y retención a 7/30 días.
+Q35,¿Cuál es el límite de enemigos en la arena final?,lenguaje_natural,true,Un cambio de versión (40 a 32) hace que la respuesta vigente esté en un documento específico.
+Q36,TKT-5531,palabra_clave,true,Identificador exacto.
+Q37,ADR-014,palabra_clave,true,Identificador exacto; otros documentos lo citan.
+Q38,Coloso de Brasas,palabra_clave,true,Entidad nombrada presente en varios documentos de áreas distintas.
+Q39,matchmaking,palabra_clave,true,Una sola palabra; también se usa el sinónimo 'emparejamiento'.
+Q40,BUG-2152,palabra_clave,true,Identificador exacto de defecto.
+Q41,receta de cabrito al pastor,sin_respuesta,false,Fuera de dominio: no debe haber documentos relevantes.
+Q42,cómo configurar un servidor de Minecraft,sin_respuesta,false,Fuera de dominio; comparte la palabra 'servidor' con el corpus y puede producir falsos positivos.
+Q43,resultados del partido de fútbol de ayer,sin_respuesta,false,Fuera de dominio (deportes real); comparte palabras genéricas como 'resultados'.
+Q44,cómo declarar impuestos ante el SAT,sin_respuesta,false,Fuera de dominio (trámites fiscales).
+Q45,mejores restaurantes de sushi en Monterrey,sin_respuesta,false,Fuera de dominio (gastronomía).
+Q46,cómo instalar Windows 11 en una laptop,sin_respuesta,false,Fuera de dominio; vocabulario técnico cercano a ingeniería ('instalar').

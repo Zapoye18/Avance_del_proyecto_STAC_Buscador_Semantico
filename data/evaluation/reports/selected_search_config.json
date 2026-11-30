@@ -1,0 +1,74 @@
+{
+  "config": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "remove_stopwords": true,
+    "stemming": true,
+    "sublinear_tf": false,
+    "title_weight": 2,
+    "max_df": 1.0,
+    "ranking": "tfidf",
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "min_score": 0.0
+  },
+  "description": "stopwords + stemming + título x2",
+  "primary_metric": "ndcg@5",
+  "selection_rule": "Configuración con menos cambios respecto a la línea base entre las que quedan a menos de 0.005 del mejor nDCG@5.",
+  "baseline": {
+    "mrr": 0.8958,
+    "precision@1": 0.85,
+    "recall@1": 0.4792,
+    "hit_rate@1": 0.85,
+    "map@1": 0.85,
+    "ndcg@1": 0.7667,
+    "precision@3": 0.4833,
+    "recall@3": 0.7063,
+    "hit_rate@3": 0.925,
+    "map@3": 0.6868,
+    "ndcg@3": 0.7661,
+    "precision@5": 0.35,
+    "recall@5": 0.8146,
+    "hit_rate@5": 0.975,
+    "map@5": 0.7222,
+    "ndcg@5": 0.8082,
+    "precision@10": 0.195,
+    "recall@10": 0.8833,
+    "hit_rate@10": 0.975,
+    "map@10": 0.7486,
+    "ndcg@10": 0.8349
+  },
+  "selected": {
+    "mrr": 0.9625,
+    "precision@1": 0.95,
+    "recall@1": 0.5229,
+    "hit_rate@1": 0.95,
+    "map@1": 0.95,
+    "ndcg@1": 0.8833,
+    "precision@3": 0.5583,
+    "recall@3": 0.7958,
+    "hit_rate@3": 0.975,
+    "map@3": 0.8,
+    "ndcg@3": 0.8756,
+    "precision@5": 0.385,
+    "recall@5": 0.8771,
+    "hit_rate@5": 0.975,
+    "map@5": 0.8285,
+    "ndcg@5": 0.8953,
+    "precision@10": 0.2025,
+    "recall@10": 0.9125,
+    "hit_rate@10": 0.975,
+    "map@10": 0.8398,
+    "ndcg@10": 0.9068
+  },
+  "ndcg5_delta": {
+    "mean": 0.0871,
+    "ci95": [
+      0.0298,
+      0.1572
+    ]
+  },
+  "cross_validation_mean_delta": 0.0658
+}

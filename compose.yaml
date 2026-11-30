@@ -3,9 +3,40 @@ services:
     build: .
     ports:
       - "127.0.0.1:8000:8000"
+    environment:
+      DOCUMENTS_DIR: /project/data/documents
+      DATABASE_PATH: /project/data/db/norte_ludico.sqlite3
     volumes:
       - ./data/corpus:/project/data/corpus:ro
       - ./data/incoming:/project/data/incoming
       - ./data/training:/project/data/training
+      - ./data/documents:/project/data/documents
+      - ./data/evaluation:/project/data/evaluation
+      - ./data/db:/project/data/db
       - ./models:/project/models
       - ./indexes:/project/indexes
+      - ./migrations:/project/migrations
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    environment:
+      API_BASE_URL: http://api:8000
+
+    depends_on:
+      api:
+        condition: service_healthy
