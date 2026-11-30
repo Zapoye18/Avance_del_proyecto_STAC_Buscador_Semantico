@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "updated": "2026-11-29",
+  "task": "GOV-03",
+  "active_classifier": "svm_v1",
+  "active_search_config": "tfidf_selected",
+  "classifier_versions": [
+    {
+      "name": "svm_v1",
+      "status": "active",
+      "algorithm": "LinearSVC",
+      "pipeline": [
+        "admin_cleanup (app.preprocessing.transform_model_text)",
+        "TfidfVectorizer(lowercase, strip_accents=unicode, ngram_range=(1, 2), norm=l2)",
+        "LinearSVC(C=1.0, max_iter=1000, random_state=42)"
+      ],
+      "preprocessing": "configuration_C",
+      "dataset": {
+        "file": "data/training/documents_body.csv",
+        "sha256_lf": "3dadfb88c01a59f703a954a0016c51f10c5026a2d16f52547b294501a781e532",
+        "documents": 48,
+        "documents_per_department": {
+          "audiovisual": 8,
+          "calidad": 8,
+          "diseno": 8,
+          "ingenieria": 8,
+          "negocio": 8,
+          "operacion": 8
+        }
+      },
+      "validation": {
+        "method": "StratifiedKFold",
+        "n_splits": 4,
+        "shuffle": true,
+        "random_state": 42
+      },
+      "metrics": {
+        "accuracy": 0.8333333333333334,
+        "precision_macro": 0.8430555555555556,
+        "recall_macro": 0.8333333333333334,
+        "f1_macro": 0.8343253968253969
+      },
+      "per_department": {
+        "audiovisual": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "calidad": {
+          "precision": 0.6,
+          "recall": 0.75
+        },
+        "diseno": {
+          "precision": 0.875,
+          "recall": 0.875
+        },
+        "ingenieria": {
+          "precision": 0.8333,
+          "recall": 0.625
+        },
+        "negocio": {
+          "precision": 0.875,
+          "recall": 0.875
+        },
+        "operacion": {
+          "precision": 0.875,
+          "recall": 0.875
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "audiovisual",
+          "calidad",
+          "diseno",
+          "ingenieria",
+          "negocio",
+          "operacion"
+        ],
+        "rows_are": "real",
+        "matrix": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            7,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            7
+          ]
+        ]
+      },
+      "artifact": {
+        "path": "models/classifier/svm_v1.joblib",
+        "sha256": "f6a5690a77d8a438ea94bed9bb084160c30670fddb0db8949c0e5dc169dcbbb3",
+        "size_bytes": 610072
+      },
+      "sklearn_version": "1.9.1",
+      "trained_at": null,
+      "approved_by": null,
+      "notes": "Metricas de validacion cruzada reproducidas el 2026-11-29 con el dataset registrado. Metricas por departamento calculadas en esa reproduccion; el repositorio no las guardaba. El artefacto y un reentrenamiento con el dataset registrado dan las mismas predicciones sobre los 48 documentos."
+    },
+    {
+      "name": "naive_bayes",
+      "status": "experimental",
+      "algorithm": "MultinomialNB",
+      "pipeline": [
+        "TfidfVectorizer(lowercase, strip_accents=unicode, ngram_range=(1, 2), norm=l2)",
+        "MultinomialNB"
+      ],
+      "preprocessing": "sin admin_cleanup",
+      "dataset": {
+        "file": "data/training/documents_body.csv",
+        "sha256_lf": "3dadfb88c01a59f703a954a0016c51f10c5026a2d16f52547b294501a781e532",
+        "documents": 48,
+        "documents_per_department": {
+          "audiovisual": 8,
+          "calidad": 8,
+          "diseno": 8,
+          "ingenieria": 8,
+          "negocio": 8,
+          "operacion": 8
+        }
+      },
+      "validation": {
+        "method": "StratifiedKFold",
+        "n_splits": 4,
+        "shuffle": true,
+        "random_state": 42
+      },
+      "metrics": {
+        "accuracy": 0.7916666666666666,
+        "precision_macro": 0.8065476190476191,
+        "recall_macro": 0.7916666666666666,
+        "f1_macro": 0.7898809523809524
+      },
+      "artifact": {
+        "path": "models/classifier/naive_bayes.joblib",
+        "sha256": "568fab66b998ed1778e68c0c0e10e32d03e1b716ffb45a73d20c594a327cb0e2",
+        "size_bytes": 1035697
+      },
+      "sklearn_version": "1.9.1",
+      "trained_at": null,
+      "approved_by": null,
+      "notes": "Comparacion inicial (scripts.train). No esta registrado en model_versions ni lo usa la API."
+    },
+    {
+      "name": "svm",
+      "status": "experimental",
+      "algorithm": "LinearSVC",
+      "pipeline": [
+        "TfidfVectorizer(lowercase, strip_accents=unicode, ngram_range=(1, 2), norm=l2)",
+        "LinearSVC"
+      ],
+      "preprocessing": "sin admin_cleanup",
+      "dataset": {
+        "file": "data/training/documents_body.csv",
+        "sha256_lf": "3dadfb88c01a59f703a954a0016c51f10c5026a2d16f52547b294501a781e532",
+        "documents": 48,
+        "documents_per_department": {
+          "audiovisual": 8,
+          "calidad": 8,
+          "diseno": 8,
+          "ingenieria": 8,
+          "negocio": 8,
+          "operacion": 8
+        }
+      },
+      "validation": {
+        "method": "StratifiedKFold",
+        "n_splits": 4,
+        "shuffle": true,
+        "random_state": 42
+      },
+      "metrics": {
+        "accuracy": 0.7916666666666666,
+        "precision_macro": 0.8065476190476191,
+        "recall_macro": 0.7916666666666666,
+        "f1_macro": 0.7898809523809524
+      },
+      "artifact": {
+        "path": "models/classifier/svm.joblib",
+        "sha256": "c2dff74d4b02bf94e3bac674efbc888ca4dd4b8342116bcac2deb10e96017c17",
+        "size_bytes": 625784
+      },
+      "sklearn_version": "1.9.1",
+      "trained_at": null,
+      "approved_by": null,
+      "notes": "Comparacion inicial (scripts.train). No esta registrado en model_versions ni lo usa la API."
+    },
+    {
+      "name": "logistic",
+      "status": "experimental",
+      "algorithm": "LogisticRegression",
+      "pipeline": [
+        "TfidfVectorizer(lowercase, strip_accents=unicode, ngram_range=(1, 2), norm=l2)",
+        "LogisticRegression"
+      ],
+      "preprocessing": "sin admin_cleanup",
+      "dataset": {
+        "file": "data/training/documents_body.csv",
+        "sha256_lf": "3dadfb88c01a59f703a954a0016c51f10c5026a2d16f52547b294501a781e532",
+        "documents": 48,
+        "documents_per_department": {
+          "audiovisual": 8,
+          "calidad": 8,
+          "diseno": 8,
+          "ingenieria": 8,
+          "negocio": 8,
+          "operacion": 8
+        }
+      },
+      "validation": {
+        "method": "StratifiedKFold",
+        "n_splits": 4,
+        "shuffle": true,
+        "random_state": 42
+      },
+      "metrics": {
+        "accuracy": 0.7708333333333334,
+        "precision_macro": 0.7816558441558442,
+        "recall_macro": 0.7708333333333334,
+        "f1_macro": 0.7714181286549707
+      },
+      "artifact": {
+        "path": "models/classifier/logistic.joblib",
+        "sha256": "6ceedf05735b0cd28382b48867b24f8406e3cee2a79c168688dd41cdb8b3f0f8",
+        "size_bytes": 625900
+      },
+      "sklearn_version": "1.9.1",
+      "trained_at": null,
+      "approved_by": null,
+      "notes": "Comparacion inicial (scripts.train). No esta registrado en model_versions ni lo usa la API."
+    }
+  ],
+  "search_config_versions": [
+    {
+      "name": "tfidf_baseline",
+      "status": "reference",
+      "config": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "remove_stopwords": false,
+        "stemming": false,
+        "sublinear_tf": false,
+        "title_weight": 1,
+        "max_df": 1.0,
+        "ranking": "tfidf",
+        "bm25_k1": 1.2,
+        "bm25_b": 0.75,
+        "min_score": 0.0
+      },
+      "config_sha256_16": "3b2f734c63e5b0a5",
+      "source": "BASELINE_CONFIG (app/search.py); EVA-02",
+      "metrics": {
+        "ndcg@5": 0.8082,
+        "mrr": 0.8958,
+        "precision@1": 0.85,
+        "recall@5": 0.8146,
+        "hit_rate@5": 0.975
+      }
+    },
+    {
+      "name": "tfidf_selected",
+      "status": "active",
+      "config": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "remove_stopwords": true,
+        "stemming": true,
+        "sublinear_tf": false,
+        "title_weight": 2,
+        "max_df": 1.0,
+        "ranking": "tfidf",
+        "bm25_k1": 1.2,
+        "bm25_b": 0.75,
+        "min_score": 0.0
+      },
+      "config_sha256_16": "909448773b26db2c",
+      "source": "SELECTED_CONFIG (app/search.py); ADR-002 (EVA-03)",
+      "evaluation_dataset": {
+        "queries_file": "data/evaluation/search_queries.csv",
+        "relevance_file": "data/evaluation/search_relevance.csv"
+      },
+      "metrics": {
+        "ndcg@5": 0.8953,
+        "mrr": 0.9625,
+        "precision@1": 0.95,
+        "recall@5": 0.8771,
+        "hit_rate@5": 0.975
+      }
+    }
+  ]
+}

@@ -89,6 +89,8 @@ Para entrenar la variante experimental SVM v1:
 docker compose run --rm api python -m scripts.train_svm_v1
 ```
 
+> **Cuidado:** este comando escribe `models/classifier/svm_v1.joblib`, es decir, sobrescribe el modelo vigente, y, si su hash cambia, la API rechazará el artefacto cuando la base ya guarda el hash anterior. Ejecútelo solo en una copia del repositorio hasta resolver la decisión M-4 de `docs/model_governance.md`.
+
 Los modelos y sus métricas se guardan en `models/classifier/`.
 
 La API de clasificación utiliza específicamente `models/classifier/svm_v1.joblib`, por lo que este archivo debe existir antes de utilizar `/classify`.
@@ -114,6 +116,38 @@ docker compose run --rm api python -m scripts.search_terminal --query "problemas
 ```
 
 `--query` contiene la consulta en lenguaje natural y `--top-k` indica el número máximo de resultados. El índice se construye a partir de `data/corpus/` y los resultados se ordenan por similitud.
+
+## Evaluar el buscador
+
+El conjunto de evaluación está en `data/evaluation/` (ver su `README.md`). Para medir la calidad de la recuperación y generar el reporte:
+
+```powershell
+docker compose run --rm api python -m scripts.evaluate --config selected
+```
+
+Calcula Precision@k, Recall@k, HitRate@k, MRR, MAP@k y nDCG@k (k = 1, 3, 5, 10), global y por categoría de consulta, además de la tasa de falsos positivos en consultas sin respuesta. Opciones: `--config baseline|selected`, `--name` y `--ks`. Los resultados se guardan en `data/evaluation/reports/`.
+
+La evaluación usa solo el corpus original (`build_search_index()` sin documentos registrados), de modo que no cambia al cargar documentos nuevos.
+
+### Optimización del buscador
+
+El buscador se configura con `SearchConfig` (`app/search.py`). Los experimentos comparan 160 configuraciones contra la línea base y generan el reporte comparativo:
+
+```powershell
+docker compose run --rm api python -m scripts.optimize_search
+```
+
+La configuración elegida está en `SELECTED_CONFIG` (stopwords + stemming + título x2) y es la que usa la API por defecto. El análisis está en `docs/experiments.md` y el reporte completo en `data/evaluation/reports/optimization_report.md`.
+
+### Certificación funcional
+
+Para verificar el sistema de búsqueda completo (calidad, API e indexación de documentos registrados):
+
+```powershell
+docker compose run --rm api python -m scripts.certify_search
+```
+
+Genera `data/evaluation/reports/search_certification.md` con el dictamen y los hallazgos abiertos. El análisis está en `docs/experiments.md`.
 
 ## Usar la API
 

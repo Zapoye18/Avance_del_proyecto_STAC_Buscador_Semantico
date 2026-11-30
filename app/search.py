@@ -6,6 +6,7 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+from app.analysis import SpanishAnalyzer
 from app.extraction import extract_document
 from app.preprocessing import prepare_for_search
 
@@ -131,10 +132,112 @@ class DocumentSearchIndex:
         return results
 
 
-def build_search_index(corpus=CORPUS):
+def _skip(skipped, reason, document_id):
+    """Anota por qué un documento registrado quedó fuera del índice."""
+    if skipped is not None:
+        skipped.setdefault(reason, []).append(document_id)
+
+
+def load_registered_uploads(
+    session: Session,
+) -> list[SearchDocument]:
     """
-    Extrae los documentos del corpus
-    y construye el índice TF-IDF.
+    Incorpora documentos cargados por usuarios que
+    tienen una clasificación guardada y están habilitados
+    para búsqueda.
+
+    No modifica SQLite.
+    """
+
+    documents_dir = Path(
+        os.getenv(
+            "DOCUMENTS_DIR",
+            str(ROOT / "data" / "documents"),
+        )
+    ).resolve()
+
+    statement = (
+        select(Document)
+        .where(
+            Document.source == "user_upload",
+            Document.is_searchable == 1,
+            Document.document_status != "archived",
+        )
+        .order_by(Document.id)
+    )
+
+    registered = session.scalars(statement).all()
+    results = []
+
+    for document in registered:
+        # Los nombres físicos de los documentos cargados
+        # se generan a partir de su UUID.
+        try:
+            safe_id = str(UUID(document.id))
+        except (ValueError, AttributeError):
+            continue
+
+        path = documents_dir / f"{safe_id}.txt"
+
+        if not path.is_file():
+            continue
+
+        raw_content = path.read_bytes()
+
+        if hashlib.sha256(raw_content).hexdigest() != document.sha256:
+            continue
+
+        classification = session.scalar(
+            select(Classification)
+            .where(
+                Classification.document_id == document.id
+            )
+            .order_by(
+                Classification.created_at.desc(),
+                Classification.id.desc(),
+            )
+            .limit(1)
+        )
+
+        if classification is None:
+            continue
+
+        try:
+            extracted = extract_document(path)
+            prepared_text = prepare_for_search(extracted)
+        except (UnicodeError, ValueError):
+            continue
+
+        if not prepared_text.strip():
+            continue
+
+        results.append(
+            SearchDocument(
+                document_id=document.id,
+                filename=document.original_filename,
+                department=classification.predicted_department,
+                title=extracted.title or document.title,
+                text=prepared_text,
+            )
+        )
+
+    return results
+
+
+def build_search_index(
+    corpus=CORPUS,
+    *,
+    include_registered: bool = False,
+    config=None,
+):
+    """
+    Construye el índice TF-IDF.
+
+    Por defecto conserva el comportamiento anterior
+    para mantener la compatibilidad con las pruebas.
+
+    La API puede incluir documentos registrados
+    utilizando include_registered=True.
     """
 
     corpus = Path(corpus)
@@ -161,11 +264,17 @@ def build_search_index(corpus=CORPUS):
             )
         )
 
+    # 2. Documentos nuevos registrados en SQLite.
+    if include_registered:
+        with SessionLocal() as session:
+            documents.extend(
+                load_registered_uploads(session)
+            )
+
     if not documents:
         raise ValueError(
             f"No se encontraron documentos en {corpus}"
         )
 
-    return DocumentSearchIndex(
-        documents
-    )
+    # Reutilizamos el motor TF-IDF y coseno existente.
+    return DocumentSearchIndex(documents, config=config)
