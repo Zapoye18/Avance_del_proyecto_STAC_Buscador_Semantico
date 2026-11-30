@@ -1,40 +1,89 @@
-# STAC Buscador Semántico
+# Norte Lúdico AI — Clasificador y Buscador Documental Inteligente
 
-Proyecto para clasificar documentos y realizar búsquedas semánticas sobre un corpus documental. La clasificación utiliza TF-IDF y modelos supervisados, mientras que la búsqueda utiliza TF-IDF y similitud coseno.
+## Descripción del proyecto
+
+Norte Lúdico AI es un sistema académico desarrollado para Norte Lúdico Studio, una empresa ficticia dedicada al desarrollo de videojuegos.
+
+Su objetivo es facilitar la organización, clasificación y recuperación del conocimiento documental mediante técnicas de procesamiento de lenguaje natural y aprendizaje automático.
+
+El sistema utiliza TF-IDF y SVM para la clasificación automática de documentos, así como similitud coseno para recuperar información relevante mediante consultas en lenguaje natural.
+
+La arquitectura integra una interfaz desarrollada con Streamlit, una API mediante FastAPI y una base de datos SQLite administrada con SQLAlchemy y Alembic.
+
+## Tecnologías utilizadas
+
+| Tecnología | Función |
+|---|---|
+| Python 3.12 | Lenguaje de programación |
+| FastAPI | Backend y servicios REST |
+| Streamlit | Interfaz de usuario |
+| SQLite | Persistencia de datos |
+| SQLAlchemy | Acceso a la base de datos |
+| Alembic | Migraciones de base de datos |
+| Scikit-learn | Clasificación y búsqueda documental |
+| TF-IDF | Vectorización de textos |
+| SVM | Clasificación automática |
+| Similitud coseno | Recuperación documental |
+| Docker Compose | Ejecución de servicios |
+| Pytest | Pruebas automatizadas |
+| GitHub | Control de versiones colaborativo |
+
 
 ## Requisitos
 
 - Docker Desktop con Docker Compose.
-- Git, si se desea clonar o actualizar el repositorio.
-- Para ejecutar el proyecto sin Docker: Python 3.11, 3.12 o 3.13.
+- Git para el control de versiones.
+- Visual Studio Code como editor recomendado.
+- Python 3.11, 3.12 o 3.13 para ejecución sin Docker.
 
-La forma recomendada de ejecución es Docker, porque instala las dependencias y mantiene consistente el entorno.
+Se recomienda utilizar Docker para mantener un entorno consistente entre los integrantes del equipo.
 
 ## Estructura principal
 
 ```text
-app/                 Código de la API, extracción, clasificación y búsqueda
-data/corpus/         Documentos organizados por departamento
-data/incoming/       Documentos nuevos para clasificar
-data/training/       Datasets generados para entrenamiento
-models/classifier/   Modelos entrenados y métricas
-scripts/             Preparación, entrenamiento e inspección
+app/                 Backend y servicios de la API
+  database/          Conexión y modelos de base de datos
+  repositories/      Operaciones de persistencia documental
+data/
+  corpus/            Corpus de documentos por categoría
+  incoming/          Documentos nuevos para clasificar
+  training/          Datos preparados para entrenamiento
+  documents/         Almacenamiento de documentos
+  db/                Base de datos SQLite
+docs/                Documentación técnica
+  database/          Diseño de la base de datos
+  decisions/         Decisiones de arquitectura
+frontend/            Interfaz de usuario con Streamlit
+indexes/             Índices de búsqueda documental
+migrations/          Migraciones de base de datos
+models/              Modelos entrenados y métricas
+scripts/             Entrenamiento y procesamiento de datos
 tests/               Pruebas automatizadas
-compose.yaml         Configuración de Docker Compose
+compose.yaml         Configuración de los servicios Docker
+Dockerfile           Configuración del contenedor backend
+alembic.ini          Configuración de Alembic
+pyproject.toml       Dependencias y configuración de Python
+README.md            Documentación principal del proyecto
 ```
 
-Las categorías esperadas en `data/corpus/` son:
 
-```text
-diseno/
-ingenieria/
-audiovisual/
-calidad/
-operacion/
-negocio/
-```
+## Categorías del conocimiento
 
-Cada carpeta debe contener documentos `.txt`.
+El corpus documental se organiza en seis áreas de conocimiento de Norte Lúdico Studio:
+
+| Código | Carpeta | Área de conocimiento |
+|---|---|---|
+| C1 | diseno/ | Diseño de experiencia jugable |
+| C2 | ingenieria/ | Ingeniería y arquitectura de software |
+| C3 | audiovisual/ | Producción audiovisual y activos |
+| C4 | calidad/ | Calidad y validación |
+| C5 | operacion/ | Producción y operación del proyecto |
+| C6 | negocio/ | Producto, jugadores y negocio |
+
+Las carpetas se encuentran dentro de `data/corpus/` y contienen documentos en formato `.txt`.
+
+Estas categorías representan áreas de conocimiento y no necesariamente departamentos de la empresa. Cada documento del corpus tiene una categoría principal.
+
 
 ## Inicio rápido con Docker
 
